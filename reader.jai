@@ -1221,14 +1221,14 @@ get_pointer_update_string :: (t: Type, top_level_name: string, keep_strings_in_p
                 append(*builder, ": 0..");
                 append(*builder, top_level_name);
                 append(*builder, ".count - 1 {\n");
-                append(*builder, get_child((cast(*Type) *array_info.element_type).*, tprint("%.data[%]", top_level_name, iterator_name), keep_strings_in_place));
+                append(*builder, get_child((cast(*Type) *array_info.element_type).*, tprint("%[%]", top_level_name, iterator_name), keep_strings_in_place));
                 append(*builder, "}\n");
             }
 
             append(*builder, "}\n");
         } else if info.type == .ARRAY && array_info.array_type == .FIXED {
             for i: 0..array_info.array_count - 1 {
-                append(*builder, get_child((cast(*Type) *array_info.element_type).*, tprint("%.data[%]", top_level_name, i), keep_strings_in_place));
+                append(*builder, get_child((cast(*Type) *array_info.element_type).*, tprint("%[%]", top_level_name, i), keep_strings_in_place));
             }
         } else if info.type == .STRING && !keep_strings_in_place {
             append(*builder, "if ");

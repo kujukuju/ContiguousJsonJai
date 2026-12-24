@@ -124,18 +124,18 @@ ignore_member :: (notes: [] string) -> bool {
 }
 
 modify_require_struct_reject_json_object :: (t: Type) #expand {
-    `info := cast(*Type_Info) t;
-    `return info.type == .STRUCT && t != JsonGeneric;
+    info := cast(*Type_Info) t;
+    return,invoker info.type == .STRUCT && t != JsonGeneric;
 }
 
 modify_require_enum :: (t: Type) #expand {
-    `info := cast(*Type_Info) t;
-    `return info.type == .ENUM;
+    info := cast(*Type_Info) t;
+    return,invoker info.type == .ENUM;
 }
 
 modify_require_array_reject_fixed_array :: (t: Type) #expand {
-    `info := cast(*Type_Info_Array) t;
-    `return info.type == .ARRAY && info.array_type != .FIXED;
+    info := cast(*Type_Info_Array) t;
+    return,invoker info.type == .ARRAY && info.array_type != .FIXED;
 }
 
 // I never intended to release this code but it's pretty extremely useful for debugging json
